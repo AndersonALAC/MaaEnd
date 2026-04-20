@@ -98,7 +98,7 @@ func (c *AspectRatioChecker) OnTaskerTask(tasker *maa.Tasker, event maa.EventSta
 			Int32("height", height).
 			Msg("Failed to detect controller type, falling back to aspect ratio check")
 	} else {
-		isADBController = controlType == control.CONTROL_TYPE_ADB
+		isADBController = usesExactResolutionCheck(controlType)
 		log.Debug().
 			Uint64("task_id", detail.TaskID).
 			Str("entry", detail.Entry).
@@ -281,29 +281,15 @@ func displayController(name, controllerType string) string {
 }
 
 func displayControllerType(controllerType string) string {
-	switch controllerType {
-	case control.CONTROL_TYPE_ADB:
-		return "ADB"
-	case control.CONTROL_TYPE_WIN32:
-		return "Win32"
-	case control.CONTROL_TYPE_WLROOTS:
-		return "Wlroots"
-	default:
-		return controllerType
-	}
+	return control.DisplayControlType(controllerType)
 }
 
 func normalizeControllerType(controllerType string) string {
-	switch strings.ToLower(strings.TrimSpace(controllerType)) {
-	case "adb":
-		return control.CONTROL_TYPE_ADB
-	case "win32":
-		return control.CONTROL_TYPE_WIN32
-	case "wlroots":
-		return control.CONTROL_TYPE_WLROOTS
-	default:
-		return ""
-	}
+	return control.NormalizeControlType(controllerType)
+}
+
+func usesExactResolutionCheck(controllerType string) bool {
+	return control.IsADBLikeControlType(controllerType)
 }
 
 func exactResolutionRequirement() string {

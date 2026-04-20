@@ -71,7 +71,13 @@
         },
         {
             "name": "PlayCover",
+            "label": "$controller.PlayCover.label",
+            "description": "$controller.PlayCover.description",
             "type": "PlayCover",
+            "attach_resource_path": [
+                "./resource_adb",
+                "./resource_playcover"
+            ],
             "playcover": {
                 "uuid": "maa.playcover"
             }

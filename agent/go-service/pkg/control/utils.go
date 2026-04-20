@@ -24,53 +24,107 @@ func GetControlType(ctrl *maa.Controller) (string, error) {
 		return "", fmt.Errorf("empty controller info")
 	}
 
+	controlType, err := parseControlTypeInfo(infoStr)
+	if err != nil {
+		return "", err
+	}
+	CachedControlType = controlType
+	return controlType, nil
+}
+
+const (
+	CONTROL_TYPE_WIN32     = "win32"
+	CONTROL_TYPE_WLROOTS   = "wlroots"
+	CONTROL_TYPE_ADB       = "adb"
+	CONTROL_TYPE_PLAYCOVER = "playcover"
+)
+
+var CachedControlType string = ""
+
+func normalizeControlType(raw string) string {
+	switch strings.ToLower(strings.TrimSpace(raw)) {
+	case CONTROL_TYPE_WIN32:
+		return CONTROL_TYPE_WIN32
+	case CONTROL_TYPE_WLROOTS:
+		return CONTROL_TYPE_WLROOTS
+	case CONTROL_TYPE_ADB:
+		return CONTROL_TYPE_ADB
+	case CONTROL_TYPE_PLAYCOVER, "play_cover":
+		return CONTROL_TYPE_PLAYCOVER
+	default:
+		return ""
+	}
+}
+
+// NormalizeControlType canonicalizes controller type strings from PI env, controller info, and fallback logs.
+func NormalizeControlType(raw string) string {
+	return normalizeControlType(raw)
+}
+
+func parseControlTypeInfo(infoStr string) (string, error) {
 	type maaControllerInfo struct {
 		Type string `json:"type"`
 	}
 
 	var info maaControllerInfo
-	if err := json.Unmarshal([]byte(infoStr), &info); err != nil {
-		// Fallback
-		if strings.Contains(infoStr, CONTROL_TYPE_WIN32) {
-			CachedControlType = CONTROL_TYPE_WIN32
-			return CONTROL_TYPE_WIN32, nil
+	if err := json.Unmarshal([]byte(infoStr), &info); err == nil {
+		if normalized := normalizeControlType(info.Type); normalized != "" {
+			return normalized, nil
 		}
-		if strings.Contains(infoStr, CONTROL_TYPE_WLROOTS) {
-			CachedControlType = CONTROL_TYPE_WLROOTS
-			return CONTROL_TYPE_WLROOTS, nil
+		if info.Type == "" {
+			return "", fmt.Errorf("controller type is empty in parsed info")
 		}
-		if strings.Contains(infoStr, CONTROL_TYPE_ADB) {
-			CachedControlType = CONTROL_TYPE_ADB
-			return CONTROL_TYPE_ADB, nil
-		}
-		return "", fmt.Errorf("failed to parse controller info via JSON: %w, and fallback parsing also failed", err)
-	}
-	if info.Type == "" {
-		return "", fmt.Errorf("controller type is empty in parsed info")
+		return "", fmt.Errorf("unsupported controller type: %s", info.Type)
 	}
 
-	if info.Type == CONTROL_TYPE_WIN32 {
-		CachedControlType = CONTROL_TYPE_WIN32
-		return CONTROL_TYPE_WIN32, nil
+	lowerInfo := strings.ToLower(infoStr)
+	for _, rawType := range []string{
+		CONTROL_TYPE_PLAYCOVER,
+		"play_cover",
+		CONTROL_TYPE_WIN32,
+		CONTROL_TYPE_WLROOTS,
+		CONTROL_TYPE_ADB,
+	} {
+		if strings.Contains(lowerInfo, rawType) {
+			return normalizeControlType(rawType), nil
+		}
 	}
-	if info.Type == CONTROL_TYPE_WLROOTS {
-		CachedControlType = CONTROL_TYPE_WLROOTS
-		return CONTROL_TYPE_WLROOTS, nil
-	}
-	if info.Type == CONTROL_TYPE_ADB {
-		CachedControlType = CONTROL_TYPE_ADB
-		return CONTROL_TYPE_ADB, nil
-	}
-	return "", fmt.Errorf("unsupported controller type: %s", info.Type)
+	return "", fmt.Errorf("failed to parse controller info: %s", infoStr)
 }
 
-const (
-	CONTROL_TYPE_WIN32   = "win32"
-	CONTROL_TYPE_WLROOTS = "wlroots"
-	CONTROL_TYPE_ADB     = "adb"
-)
+func isADBLikeControlType(controlType string) bool {
+	switch normalizeControlType(controlType) {
+	case CONTROL_TYPE_ADB, CONTROL_TYPE_PLAYCOVER:
+		return true
+	default:
+		return false
+	}
+}
 
-var CachedControlType string = ""
+// IsADBLikeControlType reports whether the controller should follow the mobile/ADB path.
+func IsADBLikeControlType(controlType string) bool {
+	return isADBLikeControlType(controlType)
+}
+
+func displayControlType(controlType string) string {
+	switch normalizeControlType(controlType) {
+	case CONTROL_TYPE_ADB:
+		return "ADB"
+	case CONTROL_TYPE_PLAYCOVER:
+		return "PlayCover"
+	case CONTROL_TYPE_WIN32:
+		return "Win32"
+	case CONTROL_TYPE_WLROOTS:
+		return "Wlroots"
+	default:
+		return controlType
+	}
+}
+
+// DisplayControlType returns the user-facing controller label.
+func DisplayControlType(controlType string) string {
+	return displayControlType(controlType)
+}
 
 /* ******** Screen Diagonal Size ******** */
 

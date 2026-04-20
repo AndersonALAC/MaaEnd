@@ -424,6 +424,8 @@
     "controller.Win32-Front.description": "前台控制。需要遊戲視窗保持在最前且不被遮擋，會完全搶占滑鼠",
     "controller.ADB.label": "安卓端",
     "controller.ADB.description": "支援安卓模擬器及實體安卓裝置",
+    "controller.PlayCover.label": "macOS-PlayCover",
+    "controller.PlayCover.description": "適用於使用 PlayCover fork 與 MaaTools/PlayTools 的 macOS 客戶端。請在客戶端中選擇 MacPlayTools 觸控模式，並填入 PlayCover 工具位址。",
     "controller.Wlroots.label": "Linux端-Wlroots",
     "controller.Wlroots.description": "適用於基於 wlroots 的 Wayland 合成器（如 Sway）",
     "task.ItemTransfer.label": "🐌庫存轉移",

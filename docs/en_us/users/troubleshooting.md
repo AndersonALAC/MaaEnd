@@ -7,6 +7,8 @@ Before submitting an Issue, please be sure to read the following content, which 
 > [!IMPORTANT]
 >
 > **Please update to the latest version first**! Many issues may have been fixed in the latest version.
+>
+> If you are using macOS + PlayCover, read [PlayCover guide](./playcover.md) before opening an issue.
 
 ## 2. Collect Necessary Information (Required)
 

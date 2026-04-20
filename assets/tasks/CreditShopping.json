@@ -5,6 +5,14 @@
             "label": "$task.CreditShopping.label",
             "entry": "CreditShoppingMain",
             "description": "$task.CreditShopping.description",
+            "controller": [
+                "ADB",
+                "PlayCover",
+                "Win32-Window",
+                "Win32-Window-Background",
+                "Win32-Front",
+                "Wlroots"
+            ],
             "option": [
                 "CreditShoppingReserve",
                 "CreditShoppingClueSend",

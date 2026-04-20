@@ -589,6 +589,8 @@
     "controller.Win32-Front.description": "포그라운드 제어입니다. 게임 창이 항상 최앞단에 있고 가려지지 않아야 하며, 마우스를 완전히 점유합니다.",
     "controller.ADB.label": "Android",
     "controller.ADB.description": "안드로이드 에뮬레이터 및 실물 안드로이드 기기를 지원합니다.",
+    "controller.PlayCover.label": "macOS-PlayCover",
+    "controller.PlayCover.description": "PlayCover fork와 MaaTools/PlayTools를 사용하는 macOS 클라이언트용입니다. 클라이언트에서 MacPlayTools 터치 모드를 선택하고 PlayCover 도구 주소를 설정하세요.",
     "controller.Wlroots.label": "Linux-Wlroots",
     "controller.Wlroots.description": "wlroots 기반 Wayland 컴포지터(예: Sway)용입니다.",
     "task.SceneManager.focus.color_match_failed_prefix": "<span style=\"color: red; font-weight: bold;\">색상 인식에 실패했습니다. 필터(예: RTX Dynamic Vibrance, GamePP 필터 등) 또는 HDR을 꺼 보세요</span>",

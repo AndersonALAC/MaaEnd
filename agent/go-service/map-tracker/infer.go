@@ -124,6 +124,8 @@ func (i *MapTrackerInfer) Run(ctx *maa.Context, arg *maa.CustomRecognitionArg) (
 	ctrlType := control.CachedControlType
 	if ctrlType == "" {
 		ctrlType, _ = control.GetControlType(ctx.GetTasker().GetController())
+	} else {
+		ctrlType = control.NormalizeControlType(ctrlType)
 	}
 
 	// Compile regex
@@ -386,13 +388,10 @@ func (i *MapTrackerInfer) inferLocation(ctrlType string, screenImg *image.RGBA, 
 	}
 
 	// Crop and scale mini-map area from screen
-	var miniMap *image.RGBA
-	switch ctrlType {
-	case control.CONTROL_TYPE_ADB:
-		miniMap = minicv.ImageCropSquareByRadius(screenImg, 136, 131, 50)
-		miniMap = minicv.ImageScale(miniMap, 0.8)
-	default: // Win32 and others
-		miniMap = minicv.ImageCropSquareByRadius(screenImg, 108, 111, 40)
+	miniMapCfg := miniMapCropConfig(ctrlType)
+	miniMap := minicv.ImageCropSquareByRadius(screenImg, miniMapCfg.centerX, miniMapCfg.centerY, miniMapCfg.radius)
+	if miniMapCfg.scale != 1.0 {
+		miniMap = minicv.ImageScale(miniMap, miniMapCfg.scale)
 	}
 
 	miniMap = minicv.ImageScale(miniMap, scale)
@@ -588,13 +587,10 @@ func (i *MapTrackerInfer) inferRotation(ctrlType string, screenImg *image.RGBA, 
 	}
 
 	// Crop pointer area from screen
-	var patch *image.RGBA
-	switch ctrlType {
-	case control.CONTROL_TYPE_ADB:
-		patch = minicv.ImageCropSquareByRadius(screenImg, 136, 131, 15)
-		patch = minicv.ImageScale(patch, 0.8)
-	default: // Win32 and others
-		patch = minicv.ImageCropSquareByRadius(screenImg, 108, 111, 12)
+	pointerCfg := pointerCropConfig(ctrlType)
+	patch := minicv.ImageCropSquareByRadius(screenImg, pointerCfg.centerX, pointerCfg.centerY, pointerCfg.radius)
+	if pointerCfg.scale != 1.0 {
+		patch = minicv.ImageScale(patch, pointerCfg.scale)
 	}
 
 	// Try all rotation angles in parallel
@@ -654,6 +650,47 @@ func (i *MapTrackerInfer) inferRotation(ctrlType string, screenImg *image.RGBA, 
 
 func roundTo1Decimal(value float64) float64 {
 	return math.Round(value*10.0) / 10.0
+}
+
+type cropConfig struct {
+	centerX int
+	centerY int
+	radius  int
+	scale   float64
+}
+
+func miniMapCropConfig(ctrlType string) cropConfig {
+	if control.IsADBLikeControlType(ctrlType) {
+		return cropConfig{
+			centerX: 136,
+			centerY: 131,
+			radius:  50,
+			scale:   0.8,
+		}
+	}
+	return cropConfig{
+		centerX: 108,
+		centerY: 111,
+		radius:  40,
+		scale:   1.0,
+	}
+}
+
+func pointerCropConfig(ctrlType string) cropConfig {
+	if control.IsADBLikeControlType(ctrlType) {
+		return cropConfig{
+			centerX: 136,
+			centerY: 131,
+			radius:  15,
+			scale:   0.8,
+		}
+	}
+	return cropConfig{
+		centerX: 108,
+		centerY: 111,
+		radius:  12,
+		scale:   1.0,
+	}
 }
 
 // getScaledMaps recomputes scaled map cache for the requested scale.

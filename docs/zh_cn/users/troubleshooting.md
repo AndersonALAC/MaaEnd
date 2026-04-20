@@ -7,6 +7,8 @@
 > [!IMPORTANT]
 >
 > **请先更新到最新版本**！许多问题可能已在最新版中修复。
+>
+> 如果你使用的是 macOS + PlayCover，请先阅读 [PlayCover 使用指南](./playcover.md)。
 
 ## 2. 收集必要信息 (必填)
 

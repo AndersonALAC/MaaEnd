@@ -40,6 +40,7 @@
                 }
             ],
             "controller": [
+                "PlayCover",
                 "Win32-Window",
                 "Win32-Window-Background",
                 "Win32-Front",
@@ -68,6 +69,7 @@
                 }
             ],
             "controller": [
+                "PlayCover",
                 "Win32-Window",
                 "Win32-Window-Background",
                 "Win32-Front",
@@ -101,6 +103,7 @@
                 }
             ],
             "controller": [
+                "PlayCover",
                 "Win32-Window",
                 "Win32-Window-Background",
                 "Win32-Front",
@@ -151,6 +154,7 @@
                 }
             ],
             "controller": [
+                "PlayCover",
                 "Win32-Window",
                 "Win32-Window-Background",
                 "Win32-Front",
@@ -162,6 +166,13 @@
             "default_case": "No",
             "label": "$option.DailyTaskUpgradeWeapon.label",
             "description": "$option.DailyTaskUpgradeWeapon.desc",
+            "controller": [
+                "ADB",
+                "Win32-Window",
+                "Win32-Window-Background",
+                "Win32-Front",
+                "Wlroots"
+            ],
             "cases": [
                 {
                     "name": "Yes",
@@ -188,6 +199,13 @@
             "type": "switch",
             "default_case": "No",
             "label": "$option.DailyTaskAssemble.label",
+            "controller": [
+                "ADB",
+                "Win32-Window",
+                "Win32-Window-Background",
+                "Win32-Front",
+                "Wlroots"
+            ],
             "cases": [
                 {
                     "name": "Yes",
@@ -219,6 +237,13 @@
             "default_case": "No",
             "label": "$option.DailyTaskCreation.label",
             "description": "$option.DailyTaskCreation.desc",
+            "controller": [
+                "ADB",
+                "Win32-Window",
+                "Win32-Window-Background",
+                "Win32-Front",
+                "Wlroots"
+            ],
             "cases": [
                 {
                     "name": "Yes",

@@ -76,7 +76,7 @@ func NewControlAdaptor(ctx *maa.Context, ctrl *maa.Controller, w, h int) (Contro
 	// Win32 与 Wlroots（use_win32_vk_code）共用 adaptor_desktop.go 中的 defaultDesktopKeyBindings。
 	case CONTROL_TYPE_WIN32, CONTROL_TYPE_WLROOTS:
 		return newDefaultDesktopControlAdaptor(ctx, ctrl, w, h), nil
-	case CONTROL_TYPE_ADB:
+	case CONTROL_TYPE_ADB, CONTROL_TYPE_PLAYCOVER:
 		return newADBControlAdaptor(ctx, ctrl, w, h), nil
 	default:
 		return nil, fmt.Errorf("unsupported control type: %s", controlType)

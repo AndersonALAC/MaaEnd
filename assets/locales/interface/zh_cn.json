@@ -589,6 +589,8 @@
     "controller.Win32-Front.description": "前台控制。需要游戏窗口保持在最前且不被遮挡，会完全抢占鼠标",
     "controller.ADB.label": "安卓端",
     "controller.ADB.description": "支持安卓模拟器和实体安卓设备",
+    "controller.PlayCover.label": "macOS-PlayCover",
+    "controller.PlayCover.description": "适用于使用 PlayCover fork 与 MaaTools/PlayTools 的 macOS 客户端。请在客户端中选择 MacPlayTools 触控模式，并填入 PlayCover 工具地址。",
     "controller.Wlroots.label": "Linux端-Wlroots",
     "controller.Wlroots.description": "适用于基于 wlroots 的 Wayland 合成器（如 Sway）",
     "task.SceneManager.focus.color_match_failed_prefix": "<span style=\"color: red; font-weight: bold;\">识别颜色失败，请尝试关闭滤镜（例如 RTX 动态亮丽、游戏加加滤镜等）或 HDR</span>",

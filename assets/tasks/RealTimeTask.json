@@ -17,6 +17,7 @@
                 "AutoTaskInterval"
             ],
             "controller": [
+                "PlayCover",
                 "Win32-Window",
                 "Win32-Front",
                 "Wlroots"

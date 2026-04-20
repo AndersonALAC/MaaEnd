@@ -37,13 +37,14 @@ Suggested reading order:
 
 ### Tier 2 — Reference
 
-| Document                                                          | Description                                                     |
-| ----------------------------------------------------------------- | --------------------------------------------------------------- |
-| [DeepWiki — MaaEnd](https://deepwiki.com/MaaEnd/MaaEnd)           | AI-assisted online project overview                             |
-| [Components guide](./components-guide.md)                         | Architecture, where to change what, catalog of reusable nodes   |
-| [Tools & debugging](./tools-and-debug.md)                         | Dev tools, debugging workflow, resource rules, OCR & i18n       |
-| [Node testing](./node-testing.md)                                 | How to write and run node tests; verify stable recognition hits |
-| [Pipeline protocol](https://maafw.com/docs/3.1-PipelineProtocol/) | Official MaaFramework Pipeline protocol (full spec)             |
+| Document                                                          | Description                                                                 |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [DeepWiki — MaaEnd](https://deepwiki.com/MaaEnd/MaaEnd)           | AI-assisted online project overview                                         |
+| [Components guide](./components-guide.md)                         | Architecture, where to change what, catalog of reusable nodes               |
+| [Tools & debugging](./tools-and-debug.md)                         | Dev tools, debugging workflow, resource rules, OCR & i18n                   |
+| [PlayCover support](./playcover-support.md)                       | PlayCover runtime path, resource layering, risk inventory, and verification |
+| [Node testing](./node-testing.md)                                 | How to write and run node tests; verify stable recognition hits             |
+| [Pipeline protocol](https://maafw.com/docs/3.1-PipelineProtocol/) | Official MaaFramework Pipeline protocol (full spec)                         |
 
 ### Tier 3 — Standards & constraints
 
@@ -86,13 +87,14 @@ Only when you maintain the matching task.
 
 ## Quick lookup
 
-| I want to…                | Read this                                                                                                                        |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Start from zero           | [getting-started.md](./getting-started.md)                                                                                       |
-| Understand architecture   | [components-guide.md](./components-guide.md)                                                                                     |
-| Change Pipeline nodes     | [components-guide.md](./components-guide.md) → [common-buttons.md](./common-buttons.md) / [scene-manager.md](./scene-manager.md) |
-| Write or debug Go Service | [components-guide.md](./components-guide.md) → [custom.md](./custom.md)                                                          |
-| Coding standards          | [coding-standards.md](./coding-standards.md)                                                                                     |
+| I want to…                 | Read this                                                                                                                        |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Start from zero            | [getting-started.md](./getting-started.md)                                                                                       |
+| Understand architecture    | [components-guide.md](./components-guide.md)                                                                                     |
+| Change Pipeline nodes      | [components-guide.md](./components-guide.md) → [common-buttons.md](./common-buttons.md) / [scene-manager.md](./scene-manager.md) |
+| Write or debug Go Service  | [components-guide.md](./components-guide.md) → [custom.md](./custom.md)                                                          |
+| Maintain PlayCover support | [playcover-support.md](./playcover-support.md)                                                                                   |
+| Coding standards           | [coding-standards.md](./coding-standards.md)                                                                                     |
 
 ## Community
 

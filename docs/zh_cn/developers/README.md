@@ -42,6 +42,7 @@ flowchart TD
 | [DeepWiki — MaaEnd](https://deepwiki.com/MaaEnd/MaaEnd)       | 带 AI 的在线项目文档速览                     |
 | [组件指南](./components-guide.md)                             | 项目架构、判断改哪、可复用节点目录           |
 | [工具与调试](./tools-and-debug.md)                            | 开发工具清单、常用调试入口、交流群信息       |
+| [PlayCover 支持说明](./playcover-support.md)                  | PlayCover 运行路径、资源层次、风险清单与验证 |
 | [节点测试](./node-testing.md)                                 | 如何编写和运行节点测试，验证识别是否稳定命中 |
 | [Pipeline 协议](https://maafw.com/docs/3.1-PipelineProtocol/) | MaaFramework 官方 Pipeline 协议全文          |
 
@@ -92,6 +93,7 @@ flowchart TD
 | 了解项目架构         | [components-guide.md](./components-guide.md)                                                                                     |
 | 改 Pipeline 节点     | [components-guide.md](./components-guide.md) → [common-buttons.md](./common-buttons.md) / [scene-manager.md](./scene-manager.md) |
 | 写或调 Go Service    | [components-guide.md](./components-guide.md) → [custom.md](./custom.md)                                                          |
+| 维护 PlayCover 支持  | [playcover-support.md](./playcover-support.md)                                                                                   |
 | 查阅编码规范         | [coding-standards.md](./coding-standards.md)                                                                                     |
 
 ## 交流
